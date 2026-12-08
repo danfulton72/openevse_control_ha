@@ -68,6 +68,6 @@ Hassfest
 HACS validation
 ```
 
-Tests use `pytest-homeassistant-custom-component==0.13.364` on Python 3.14.2, matching the Home Assistant 2026.9 generation. The suite includes fake modern and V4 chargers and verifies config flow, authentication, SSL handling, mode/current controls, claim locks, V4 RAPI commands, V4 current limits, and low-overhead polling.
+Tests use the `pytest-homeassistant-custom-component` version pinned in `requirements_test.txt` on Python 3.14. The suite includes fake modern and V4 chargers and verifies config flow, authentication, SSL handling, mode/current controls, claim locks, V4 RAPI commands, V4 current limits, and low-overhead polling.
 
 A push/merge to `main` that changes the integration or `hacs.json` runs the same validation and then creates a GitHub Release whose tag is **exactly the `version` in `custom_components/openevse_control/manifest.json`**. If that version has already been released from another commit, the release workflow fails and requires the manifest version to be bumped. This prevents the manifest version and published release number from drifting apart.
